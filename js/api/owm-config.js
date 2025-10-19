@@ -1,0 +1,1 @@
+export const OWM_API_KEY = "ab03d4855cd9dc034a6579af2920ac42";

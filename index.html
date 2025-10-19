@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <title>Weather Pro | Project 2</title>
+  <meta name="description" content="Weather Pro: multi providers, timezone-aligned 24h/7d forecast, offline-ready"/>
+  <meta name="theme-color" content="#0b1220">
+  <link rel="manifest" href="assets/manifest/manifest.json">
+  <link rel="icon" href="assets/icons/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="stylesheet" href="assets/css/styles.css"/>
+</head>
+<body>
+  <header class="toolbar" role="banner">
+    <div class="brand"><span class="logo" aria-hidden="true">⛅️</span><strong>Weather Pro</strong></div>
+
+    <form id="search-form" class="search" role="search" autocomplete="off">
+      <label for="q" class="sr-only">Search city</label>
+      <input id="q" name="q" type="search" placeholder="Search city (English/Chinese)"/>
+      <button id="btn-search" class="btn" type="submit" aria-label="Search">Search</button>
+      <button id="btn-locate" class="btn" type="button" aria-label="Use location">Locate</button>
+      <div id="suggest" class="suggest" role="listbox" aria-label="Suggestions"></div>
+    </form>
+
+    <button id="btn-fav-toggle" class="btn" type="button" aria-label="Toggle favorite">⭐ Favorite</button>
+    <button id="btn-open-fav" class="btn btn-ghost" type="button" aria-label="Open favorites">Favorites</button>
+
+    <div class="controls" role="group" aria-label="Display settings">
+      <label for="unit-select">Units</label>
+      <select id="unit-select" name="unit">
+        <option value="C">℃</option><option value="F">℉</option><option value="K">K</option>
+      </select>
+      <button id="btn-theme" class="btn" type="button" aria-label="Toggle theme">Theme</button>
+      <button id="btn-install" class="btn btn-ghost" type="button" hidden>Install</button>
+    </div>
+  </header>
+
+  <main class="layout" role="main">
+    <section id="panel-now" class="card" aria-labelledby="h-now">
+      <h2 id="h-now">Now</h2>
+      <div id="now-content" class="skeleton">Weather will appear here…</div>
+    </section>
+
+    <section id="panel-hourly" class="card" aria-labelledby="h-hourly">
+      <h2 id="h-hourly">Next 24 Hours</h2>
+      <div id="hourly-list" class="skeleton">Loading hourly forecast…</div>
+    </section>
+
+    <section id="panel-compare" class="card" aria-labelledby="h-compare">
+      <h2 id="h-compare">Compare</h2>
+      <div id="compare-content" class="skeleton">Loading comparison chart…</div>
+    </section>
+
+    <section id="panel-daily" class="card" aria-labelledby="h-daily">
+      <h2 id="h-daily">Next 7 Days</h2>
+      <div id="daily-content" class="skeleton">Loading 7-day forecast…</div>
+    </section>
+
+    <aside id="favorites" class="drawer" aria-labelledby="h-fav">
+      <div class="drawer-header">
+        <h2 id="h-fav">⭐ Favorites</h2>
+        <button id="btn-close-fav" class="btn btn-ghost" type="button">Close</button>
+      </div>
+      <ul id="fav-list" class="fav-list" aria-live="polite"></ul>
+    </aside>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="providers">
+      <span class="badge">Provider: <strong id="provider-name">—</strong></span>
+      <span class="badge">Timezone: <strong id="tz-name">—</strong></span>
+      <span class="badge">Units: <strong id="units-badge">℃</strong></span>
+    </div>
+    <div class="legal"><small>For educational use · Data from multiple providers</small></div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+
+  <script>
+    let __deferredPrompt=null;
+    window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();__deferredPrompt=e;const b=document.getElementById('btn-install');if(b)b.hidden=false;});
+    document.getElementById('btn-install')?.addEventListener('click',async()=>{if(!__deferredPrompt)return;__deferredPrompt.prompt();await __deferredPrompt.userChoice;__deferredPrompt=null;document.getElementById('btn-install').hidden=true;});
+  </script>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
+
+
+
